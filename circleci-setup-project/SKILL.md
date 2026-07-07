@@ -208,5 +208,10 @@ circleci config process  <path>       # expand orbs/params to the final compiled
   GitHub App pipelines — the GitHub App can be installed into a `gh/` org, so a `gh/` project
   may run GitHub App pipelines (pipeline defs/triggers) despite its OAuth-style slug. Standalone
   projects are addressed as `circleci/<orgUUID>/<projUUID>`. Use `--project-id` to avoid slug ambiguity.
+- **The CLI stands a project up but can't tear it down.** There is no `project delete`,
+  `unfollow`, or `archive`, and no delete for pipeline definitions or triggers — creation
+  is not symmetric with removal. The only teardown the CLI offers is `context delete` and
+  `project envvar delete`. **Delete a project in the web app** (Project Settings → Overview →
+  Delete Project); scripted teardown of a project has no supported CLI/API path.
 - Always confirm a real run + job output — a green "success" status alone doesn't
   prove the step did what you intended.
